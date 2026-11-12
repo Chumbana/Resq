@@ -29,7 +29,10 @@ async function api(path, method = 'GET', body) {
     headers: {'Content-Type': 'application/json', ...(st.token ? {Authorization: 'Bearer ' + st.token} : {})}});
   const d = await r.json().catch(() => ({}));
   if (r.status === 401 && st.token) { logout(); throw new Error('Please sign in again'); }
-  if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : 'Please check the form fields');
+  if (!r.ok) {
+    const detail = [d.detail, d.message, d.error].find(value => typeof value === 'string' && value.trim());
+    throw new Error(detail || `Request failed (HTTP ${r.status}).`);
+  }
   return d;
 }
 function formData(f) {
