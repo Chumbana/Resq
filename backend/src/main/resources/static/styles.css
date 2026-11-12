@@ -1,0 +1,32 @@
+:root{--t:#17a08c;--n:#0b3b4a;--r:#e5484d;--o:#f5a524;--bg:#f3f7f8;--card:#fff;--ink:#10303a;--mute:#6b7f86;--line:#dde8ea}
+*{box-sizing:border-box;margin:0}
+body{background:#dfe9ec;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);font-size:14px;display:flex;justify-content:center}
+#app{width:100%;max-width:430px;height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:500px){#app{height:min(860px,100dvh);margin-top:max(0px,calc((100dvh - 860px)/2));border-radius:26px;border:8px solid var(--n)}}
+.hd{background:var(--n);color:#fff;display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:600;font-size:16px}.hd b{flex:1}
+main{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+main.dk{--bg:#0a2530;--card:#10384a;--ink:#eaf5f7;--mute:#93b0b8;--line:#1f4d5f;background:var(--bg);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mute{color:var(--mute);font-size:12px}h3{font-size:15px}
+.btn{background:var(--t);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:600;font-size:14px;font-family:inherit;width:100%;cursor:pointer}
+.btn.red{background:var(--r)}.btn.out{background:none;color:var(--r);border:1px solid var(--r)}.btn.sm{width:auto;padding:6px 12px;font-size:12px}.btn.gray{background:#8aa0a8}
+.alert{background:#fdecec;border:1px solid #f5b5b7;color:#7a1d20;border-radius:12px;padding:10px;font-size:13px}
+#eventMap{height:340px;border-radius:12px;border:1px solid var(--line);z-index:1}.map-controls{display:grid;grid-template-columns:1fr auto;gap:8px}.map-controls input{margin:0}.leaflet-popup-content{line-height:1.4}
+.ok{background:#e8f6f4;border:1px solid #b7e2db;color:#0b5a4e;border-radius:12px;padding:10px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{display:block;font-size:22px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:8px;color:#fff;font-weight:600;white-space:nowrap}
+label{font-size:12px;color:var(--mute);display:block;margin-top:8px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-top:4px}
+.seg{display:flex;gap:6px;margin-top:4px}.seg button{flex:1;padding:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;font:inherit}.seg .on{background:var(--t);color:#fff;border-color:var(--t)}
+nav{display:flex;background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;padding:8px 2px;color:var(--mute);font:inherit;font-size:11px;cursor:pointer}nav button span{display:block;font-size:18px}nav button.on{color:var(--t);font-weight:600}
+.hero{background:linear-gradient(160deg,var(--n),#14766f);color:#fff;border-radius:16px;padding:22px 16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin:-4px -14px 0;padding:0 10px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:8px 8px;font:inherit;cursor:pointer;white-space:nowrap}.tabs .on{color:var(--ink);border-color:var(--t);font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+table{width:100%;border-collapse:collapse}td{padding:8px 2px;border-top:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.box{width:20px;height:20px;border-radius:6px;border:2px solid var(--t);display:grid;place-items:center;font-size:12px;color:#fff}.box.on{background:var(--t)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--n);color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:9;max-width:90%}#toast.on{opacity:1}

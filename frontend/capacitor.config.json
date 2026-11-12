@@ -1,0 +1,8 @@
+{
+  "appId": "com.resq.network",
+  "appName": "ResQ Network",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http"
+  }
+}

@@ -1,0 +1,13 @@
+event_id,hazard_type,admin_code,population_exposed,hazard_measure,vulnerability_index,event_count_10y,impact_class,source_url,verification_status,license,split
+SYN-FL-001,flood,DEMO-N,12000,2.8,0.72,4,high,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-FL-002,flood,DEMO-S,3500,1.4,0.42,2,medium,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-FL-003,flood,DEMO-E,900,0.7,0.21,1,low,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-CY-004,cyclone,DEMO-C,18000,4.1,0.81,5,high,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-CY-005,cyclone,DEMO-W,7400,2.3,0.55,3,medium,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-CY-006,cyclone,DEMO-E,1500,0.9,0.28,1,low,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-HT-007,heatwave,DEMO-N,22000,3.6,0.76,4,high,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-HT-008,heatwave,DEMO-S,8000,2.1,0.53,2,medium,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-HT-009,heatwave,DEMO-W,1900,1.0,0.31,1,low,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-LS-010,landslide,DEMO-C,5400,3.0,0.66,3,high,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-LS-011,landslide,DEMO-E,2600,1.8,0.47,2,medium,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train
+SYN-LS-012,landslide,DEMO-W,500,0.8,0.19,1,low,synthetic://sample,SYNTHETIC_NOT_VERIFIED,demo,train

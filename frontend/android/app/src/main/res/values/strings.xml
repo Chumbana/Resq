@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ResQ Network</string>
+    <string name="title_activity_main">ResQ Network</string>
+    <string name="package_name">com.resq.network</string>
+    <string name="custom_url_scheme">com.resq.network</string>
+</resources>

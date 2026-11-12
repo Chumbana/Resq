@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/target/
+**/dist/
+**/.gradle/
+frontend/android/app/build/
+*.apk
+*.jks
