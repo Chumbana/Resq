@@ -24,6 +24,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 
+import javax.swing.text.MutableAttributeSet;
+import javax.swing.text.html.HTML;
+import javax.swing.text.html.HTMLEditorKit;
+import javax.swing.text.html.parser.ParserDelegator;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -76,19 +80,18 @@ public class SachetAlertService {
             initialDelayString = "${sachet.alerts.initial-delay-ms:5000}")
     public synchronized void refresh() {
         try {
-            Document rss = parseXml(fetchXml(feedUrl));
-            List<Element> items = descendants(rss.getDocumentElement(), "item");
+            List<FeedEntry> items = parseFeedEntries(fetchXml(feedUrl));
             List<CompletableFuture<CapLoad>> requests = new ArrayList<>();
             Instant retryAfter = Instant.now().minus(Duration.ofMinutes(15));
             List<String> feedUrls = new ArrayList<>();
-            for (Element item : items.stream().limit(MAX_FEED_ITEMS).toList()) {
-                String link = text(item, "link");
+            for (FeedEntry item : items.stream().limit(MAX_FEED_ITEMS).toList()) {
+                String link = item.link();
                 if (!isSachetUrl(link, "/cap_public_website/FetchXMLFile")) {
                     log.warn("Skipping Sachet feed item with an unexpected CAP URL: {}", link);
                     continue;
                 }
                 feedUrls.add(link);
-                String title = text(item, "title");
+                String title = item.title();
                 OfficialAlert cached = cachedCapAlerts.get(link);
                 boolean retryBoundary = cached != null && !cached.hasGeometry()
                         && !cached.areas.isEmpty()
@@ -334,6 +337,56 @@ public class SachetAlertService {
     private boolean isStale(Instant now) {
         return refreshedAt == null || refreshedAt.isBefore(now.minus(STALE_AFTER));
     }
+
+    static List<FeedEntry> parseFeedEntries(String content)
+            throws ParserConfigurationException, IOException, SAXException {
+        String trimmed = content.stripLeading();
+        if (trimmed.regionMatches(true, 0, "<html", 0, 5)
+                || trimmed.regionMatches(true, 0, "<!doctype html", 0, 14)) {
+            return parseHtmlFeed(content);
+        }
+
+        Document rss = parseXml(content);
+        return descendants(rss.getDocumentElement(), "item").stream()
+                .map(item -> new FeedEntry(text(item, "link"), text(item, "title")))
+                .toList();
+    }
+
+    private static List<FeedEntry> parseHtmlFeed(String html) throws IOException {
+        List<FeedEntry> entries = new ArrayList<>();
+        new ParserDelegator().parse(new StringReader(html), new HTMLEditorKit.ParserCallback() {
+            private String link;
+            private StringBuilder title;
+
+            @Override
+            public void handleStartTag(HTML.Tag tag, MutableAttributeSet attributes, int position) {
+                if (tag != HTML.Tag.A) return;
+                Object href = attributes.getAttribute(HTML.Attribute.HREF);
+                String candidate = href == null ? "" : href.toString();
+                if (isSachetUrl(candidate, "/cap_public_website/FetchXMLFile")) {
+                    link = candidate;
+                    title = new StringBuilder();
+                }
+            }
+
+            @Override
+            public void handleText(char[] data, int position) {
+                if (title != null) title.append(data);
+            }
+
+            @Override
+            public void handleEndTag(HTML.Tag tag, int position) {
+                if (tag == HTML.Tag.A && link != null) {
+                    entries.add(new FeedEntry(link, title.toString().trim()));
+                    link = null;
+                    title = null;
+                }
+            }
+        }, true);
+        return entries;
+    }
+
+    record FeedEntry(String link, String title) {}
 
     private String fetchXml(String url) throws IOException, InterruptedException {
         if (!isSachetUrl(url, "/cap_public_website/")) {

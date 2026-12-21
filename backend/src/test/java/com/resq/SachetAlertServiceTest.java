@@ -2,13 +2,52 @@ package com.resq;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import javax.xml.parsers.ParserConfigurationException;
 import org.junit.jupiter.api.Test;
+import org.xml.sax.SAXException;
 
 class SachetAlertServiceTest {
     private static final Instant NOW = Instant.parse("2026-11-10T12:00:00Z");
+
+    @Test
+    void parsesCapLinksFromTheHtmlFeedListing()
+            throws ParserConfigurationException, IOException, SAXException {
+        String html = """
+                <html><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+                </head><body><dl><dd>
+                <a href="https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=123">Dense Fog &amp; Low Visibility</a>
+                </dd><dt><span class="comments">Mon, 21 Dec 2026 10:27:16 GMT</span></dt>
+                <dd><a href="https://example.com/cap.xml">Ignore external link</a></dd>
+                </dl></body></html>
+                """;
+
+        assertEquals(
+                List.of(new SachetAlertService.FeedEntry(
+                        "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=123",
+                        "Dense Fog & Low Visibility")),
+                SachetAlertService.parseFeedEntries(html));
+    }
+
+    @Test
+    void continuesToParseRssFeedItems()
+            throws ParserConfigurationException, IOException, SAXException {
+        String rss = """
+                <rss><channel><item>
+                <title>Dense Fog</title>
+                <link>https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=123</link>
+                </item></channel></rss>
+                """;
+
+        assertEquals(
+                List.of(new SachetAlertService.FeedEntry(
+                        "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=123",
+                        "Dense Fog")),
+                SachetAlertService.parseFeedEntries(rss));
+    }
 
     @Test
     void globalSelectionKeepsActiveAlertsOlderThanTwentyFourHours() {
