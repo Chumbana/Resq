@@ -101,8 +101,14 @@ public class SachetAlertService {
                 } else if (failedCapAttempts.getOrDefault(link, Instant.EPOCH).isAfter(retryAfter)) {
                     requests.add(CompletableFuture.completedFuture(new CapLoad(link, null, false)));
                 } else {
-                    requests.add(CompletableFuture.supplyAsync(
-                            () -> new CapLoad(link, loadAlert(link, title), true), capFetchPool));
+                    requests.add(CompletableFuture.supplyAsync(() -> {
+    try {
+        return new CapLoad(link, loadAlert(link, title), true);
+    } catch (Exception e) {
+        log.warn("Unable to load individual Sachet CAP alert {}: {}", link, e.getMessage());
+        return new CapLoad(link, null, true);
+    }
+}, capFetchPool));
                 }
             }
             List<CapLoad> loaded = requests.stream()
@@ -181,7 +187,7 @@ public class SachetAlertService {
                 Object resolvedPlace = geo.reverse(latitude, longitude).get("city");
                 if (resolvedPlace != null) place = resolvedPlace.toString();
             } catch (ResponseStatusException e) {
-                log.warn("Could not resolve location name for approximate Sachet matching: {}", e.getReason());
+                log.warn("Could not reverse-geocode location for Sachet alert matching: {}", e.getMessage());
             }
         }
         final String placeName = place;
