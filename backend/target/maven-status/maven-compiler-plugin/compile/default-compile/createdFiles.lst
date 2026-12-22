@@ -20,6 +20,7 @@ com\resq\SachetAlertService.class
 com\resq\GeoService$RouteEdge.class
 com\resq\IncidentRepo.class
 com\resq\SyncCheckpoint.class
+com\resq\SachetAlertService$1.class
 com\resq\Requests$AlertIn.class
 com\resq\SachetAlertService$Point.class
 com\resq\TaskRepo.class
@@ -84,6 +85,7 @@ com\resq\AdvancedFeatureController.class
 com\resq\FeatureRecordRepo.class
 com\resq\SachetAlertService$AlertSelection.class
 com\resq\FeatureRecord.class
+com\resq\CorsConfig.class
 com\resq\HistoricalRepo.class
 com\resq\SachetAlertController.class
 com\resq\GeoService.class
@@ -98,6 +100,7 @@ com\resq\Shelter.class
 com\resq\Requests$RegisterIn.class
 com\resq\PreparednessService.class
 com\resq\DisasterEvent.class
+com\resq\SachetAlertService$FeedEntry.class
 com\resq\ExternalController.class
 com\resq\SyncCheckpointRepo.class
 com\resq\ExternalRecord.class

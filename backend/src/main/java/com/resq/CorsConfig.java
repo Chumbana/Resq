@@ -1,3 +1,4 @@
+
 package com.resq;
 
 import java.util.List;
@@ -17,17 +18,22 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-            "https://resq-frontend1.onrender.com"
+            "https://resq-frontend1.onrender.com",
+            "http://localhost:5173",
+            "http://localhost:8081"
         ));
 
         config.setAllowedMethods(List.of(
-            "GET", "POST", "PUT", "DELETE",
-            "PATCH", "OPTIONS"
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
         ));
 
         config.setAllowedHeaders(List.of("*"));
 
-        // Enable only if your frontend uses cookies
         config.setAllowCredentials(false);
 
         UrlBasedCorsConfigurationSource source =
