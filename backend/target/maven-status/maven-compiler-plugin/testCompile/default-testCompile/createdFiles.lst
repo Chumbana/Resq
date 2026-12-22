@@ -1,8 +1,12 @@
+com\resq\AdvancedFeatureWriteTest.class
 com\resq\IncidentServiceTest.class
+com\resq\AlertAccessTest.class
 com\resq\DataSeederTest.class
 com\resq\GdacsServiceTest.class
 com\resq\NasaServiceTest.class
 com\resq\NgoDatasetLoaderTest.class
+com\resq\SachetAlertServiceTest.class
 com\resq\OpenMeteoServiceTest.class
 com\resq\MlClientTest.class
 com\resq\ReportMediaAccessTest.class
+com\resq\AdvancedFeatureAlertsTest.class
